@@ -25,7 +25,7 @@ pipeline {
         stage('Run Evaluation') {
             steps {
                 dir('evaluator') {
-                   bat 'py evaluate.py ..\\application'
+                   bat '"C:\\Users\\shwet\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" evaluate.py ..\\application'
         }
     }
 }
