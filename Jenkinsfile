@@ -24,9 +24,11 @@ pipeline {
 
         stage('Run Evaluation') {
             steps {
-                bat 'py evaluator\\evaluate.py application'
-            }
+                dir('evaluator') {
+                   bat 'py evaluate.py ..\\application'
         }
+    }
+}
 
         stage('Display Report') {
             steps {
