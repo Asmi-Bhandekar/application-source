@@ -7,5 +7,3 @@ def calculate_total(price, quantity):
 
 
 
-if __name__ == "__main__":
-    main()
