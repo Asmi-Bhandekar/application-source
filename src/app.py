@@ -3,8 +3,16 @@
 
 def calculate_total(price, quantity):
     return price * quantity
-    
 
+def main():
+    price = 100
+    quantity = 5
+
+    total = calculate_total(price, quantity)
+
+    print("Welcome to the application!")
+    print("Total amount:", total)
+    
 
 
 if __name__ == "__main__":
