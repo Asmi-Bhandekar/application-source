@@ -15,12 +15,12 @@ pipeline {
         }
 
         stage('Run Evaluation') {
-            steps {
-                dir('evaluator') {
-                    sh 'python3 evaluate.py ..'
-                }
-            }
+    steps {
+        dir('evaluator') {
+            sh 'python3 evaluate.py ../application'
         }
+    }
+}
 
         stage('Display Report') {
             steps {
