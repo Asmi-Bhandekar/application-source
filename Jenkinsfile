@@ -3,7 +3,7 @@ pipeline {
     agent any
     
     environment {
-    GITHUB_TOKEN = credentials('github-token')
+    GITHUB_CREDENTIALS = credentials('github-token')
     GITHUB_REPO = 'Asmi-Bhandekar/application-source'
 }
 
