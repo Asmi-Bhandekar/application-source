@@ -15,9 +15,9 @@ pipeline {
         }
 
         stage('Run Evaluation') {
-    steps {
-        dir('evaluator') {
-            sh 'python3 evaluate.py ../application'
+          steps {
+            dir('evaluator') {
+              sh 'python3 evaluate.py ..'
         }
     }
 }
