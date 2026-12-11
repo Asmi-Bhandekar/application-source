@@ -1,5 +1,5 @@
 
-
+# Feature branch changes for Jenkins evaluation
 
 def calculate_total(price, quantity):
     """Calculate the total price."""
