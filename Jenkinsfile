@@ -1,5 +1,4 @@
 
-
 pipeline {
     agent any
 
@@ -30,4 +29,3 @@ pipeline {
         }
     }
 }
-
