@@ -38,7 +38,7 @@ pipeline {
             set -eu
 
             PR_NODE_ID=$(curl -fsS \
-                -H "Authorization: Bearer $GITHUB_TOKEN" \
+                -H "Authorization: Bearer ${GITHUB_CREDENTIALS#*:}" \
                 -H "Accept: application/vnd.github+json" \
                 "https://api.github.com/repos/$GITHUB_REPO/pulls/$CHANGE_ID" \
                 | python3 -c 'import json,sys; print(json.load(sys.stdin)["node_id"])')
@@ -65,7 +65,7 @@ print(json.dumps({"query": query}))
 
             RESPONSE=$(curl -fsS \
                 -X POST https://api.github.com/graphql \
-                -H "Authorization: Bearer $GITHUB_TOKEN" \
+                -H "Authorization: Bearer ${GITHUB_CREDENTIALS#*:}" \
                 -H "Content-Type: application/json" \
                 --data "$PAYLOAD")
 
