@@ -23,9 +23,11 @@ pipeline {
 }
 
         stage('Display Report') {
-            steps {
-                sh 'cat evaluator/reports/evaluation-report.txt'
-            }
+    steps {
+        dir('evaluator') {
+            sh 'cat reports/evaluation-report.txt'
         }
+    }
+}
     }
 }
