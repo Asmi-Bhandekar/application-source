@@ -32,18 +32,18 @@ pipeline {
         }
 
         stage('Request GitHub Auto-Merge') {
-    when {
-        changeRequest()
-    }
-    environment {
-        GITHUB_REPO = 'Asmi-Bhandekar/application-source'
-    }
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'github-token',
-            usernameVariable: 'GITHUB_USER',
-            passwordVariable: 'GITHUB_TOKEN'
-        )]) {
+            when {
+                changeRequest()
+            }
+            environment {
+                GITHUB_REPO = 'Asmi-Bhandekar/application-source'
+            }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'github-token',
+                    usernameVariable: 'GITHUB_USER',
+                    passwordVariable: 'GITHUB_TOKEN'
+                )]) {
                     sh '''
                         set -eu
 
@@ -94,4 +94,3 @@ print("Auto-merge enabled for PR #" + str(pr["number"]))
         }
     }
 }
-
