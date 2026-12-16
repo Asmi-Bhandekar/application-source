@@ -40,6 +40,14 @@ def calculate():
 def health():
     return jsonify({"status": "healthy"})
 
+def main():
+    price = 100
+    quantity = 5
+    total = calculate_total(price, quantity)
+
+    print("Welcome to the application!")
+    print("Total amount:", total)
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
