@@ -1,5 +1,4 @@
 
-
 pipeline {
     agent any
 
@@ -9,7 +8,6 @@ pipeline {
             steps {
                 dir('evaluator') {
                     git branch: 'main',
-                        credentialsId: 'github-token',
                         url: 'https://github.com/Asmi-Bhandekar/evaluation-script.git'
                 }
             }
@@ -28,6 +26,58 @@ pipeline {
                 dir('evaluator') {
                     sh 'cat reports/evaluation-report.txt'
                 }
+            }
+        }
+
+        stage('Install Application Dependencies') {
+            steps {
+                sh '''
+                    python3 -m venv venv
+                    venv/bin/pip install -r src/requirements.txt
+                '''
+            }
+        }
+
+        stage('Live Application Testing') {
+            steps {
+                sh '''
+                    set -eu
+
+                    venv/bin/python src/app.py > app.log 2>&1 &
+                    APP_PID=$!
+
+                    cleanup() {
+                        kill "$APP_PID" 2>/dev/null || true
+                        wait "$APP_PID" 2>/dev/null || true
+                    }
+
+                    trap cleanup EXIT
+
+                    echo "Waiting for Flask application..."
+
+                    for i in $(seq 1 30); do
+                        if curl -fsS http://127.0.0.1:5000/health > /dev/null; then
+                            echo "Application is running!"
+                            break
+                        fi
+
+                        if ! kill -0 "$APP_PID" 2>/dev/null; then
+                            echo "Application failed to start:"
+                            cat app.log
+                            exit 1
+                        fi
+
+                        if [ "$i" -eq 30 ]; then
+                            echo "Application startup timed out"
+                            cat app.log
+                            exit 1
+                        fi
+
+                        sleep 1
+                    done
+
+                    venv/bin/python src/test_app.py
+                '''
             }
         }
 
